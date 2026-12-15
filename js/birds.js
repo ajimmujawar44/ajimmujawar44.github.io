@@ -15,12 +15,13 @@ const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isSm
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.25 : 1.7));
 renderer.setClearColor(0x000000, 0);
 
-const birdMaterial = new THREE.MeshStandardMaterial({
-  color: 0x8debd2, roughness: 0.55, metalness: 0.12,
-  side: THREE.DoubleSide, flatShading: true
+const birdMaterial = new THREE.MeshBasicMaterial({
+  color: 0x8debd2,
+  side: THREE.DoubleSide
 });
-const bodyMaterial = new THREE.MeshStandardMaterial({
-  color: 0xb6c8ff, roughness: 0.6, metalness: 0.08
+
+const bodyMaterial = new THREE.MeshBasicMaterial({
+  color: 0xb6c8ff
 });
 const birds = [];
 const pointer = new THREE.Vector2(999, 999);
