@@ -1,153 +1,328 @@
 import * as THREE from "three";
+import { GPUComputationRenderer } from "three/addons/misc/GPUComputationRenderer.js";
 
-// Lightweight flocking birds for the portfolio hero. No external 3D models required.
+/* GPGPU flocking birds, based on the official three.js example "webgl_gpgpu_birds".
+   Bird positions and velocities are computed on the GPU, so 1000+ birds run smoothly. */
+
 const canvas = document.querySelector("#bird-canvas");
 const hero = document.querySelector("#home");
-if (!canvas || !hero) throw new Error("Bird animation container was not found.");
+if (canvas && hero) init();
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
-const COUNT = reducedMotion ? 0 : (isSmallScreen ? 18 : 34);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
-camera.position.set(0, 0, 17);
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isSmallScreen });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.25 : 1.7));
-renderer.setClearColor(0x000000, 0);
+function init() {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = matchMedia("(max-width: 700px)").matches;
 
-const birdMaterial = new THREE.MeshBasicMaterial({
-  color: 0x8debd2,
-  side: THREE.DoubleSide
-});
+  const WIDTH = small ? 16 : 32;      // 16x16 = 256 birds on phones, 32x32 = 1024 on desktop
+  const BIRDS = WIDTH * WIDTH;
+  const BOUNDS = 800;
+  const BOUNDS_HALF = BOUNDS / 2;
 
-const bodyMaterial = new THREE.MeshBasicMaterial({
-  color: 0xb6c8ff
-});
-const birds = [];
-const pointer = new THREE.Vector2(999, 999);
-const clock = new THREE.Clock();
-const bounds = { x: 8.8, y: 3.5, z: 3.0 };
-
-function makeWing(sign) {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.lineTo(sign * 0.72, 0.12);
-  shape.lineTo(sign * 0.30, -0.12);
-  shape.closePath();
-  const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), birdMaterial);
-  mesh.position.x = sign * 0.02;
-  return mesh;
-}
-
-function makeBird(index) {
-  const group = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.105, 8, 6), bodyMaterial);
-  body.scale.set(1.45, 0.58, 0.62);
-  group.add(body);
-  const leftWing = makeWing(-1);
-  const rightWing = makeWing(1);
-  group.add(leftWing, rightWing);
-  const scale = 0.65 + Math.random() * 0.55;
-  group.scale.setScalar(scale);
-  scene.add(group);
-  const angle = Math.random() * Math.PI * 2;
-  const speed = 0.75 + Math.random() * 0.65;
-  const bird = {
-    group, leftWing, rightWing,
-    velocity: new THREE.Vector3(Math.cos(angle) * speed, (Math.random() - 0.5) * 0.35, (Math.random() - 0.5) * 0.3),
-    phase: Math.random() * Math.PI * 2,
-    seed: index
-  };
-  group.position.set((Math.random() - 0.5) * bounds.x * 1.8, (Math.random() - 0.5) * bounds.y * 1.8, (Math.random() - 0.5) * bounds.z);
-  birds.push(bird);
-}
-
-for (let i = 0; i < COUNT; i++) makeBird(i);
-
-function resize() {
-  const width = Math.max(1, hero.clientWidth);
-  const height = Math.max(1, hero.clientHeight);
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.position.z = width < 700 ? 19 : 17;
-  camera.updateProjectionMatrix();
-  bounds.x = Math.max(5.2, width / 105);
-  bounds.y = Math.max(2.3, height / 145);
-}
-const resizeObserver = new ResizeObserver(resize);
-resizeObserver.observe(hero);
-resize();
-
-window.addEventListener("pointermove", (event) => {
-  const rect = hero.getBoundingClientRect();
-  if (event.clientY < rect.top || event.clientY > rect.bottom || event.clientX < rect.left || event.clientX > rect.right) {
-    pointer.set(999, 999);
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (e) {
+    canvas.style.display = "none"; // no WebGL: the page still looks fine
     return;
   }
-  pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -(((event.clientY - rect.top) / rect.height) * 2 - 1));
-}, { passive: true });
-window.addEventListener("pointerleave", () => pointer.set(999, 999));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
 
-const clockwise = new THREE.Vector3();
-function animate() {
-  requestAnimationFrame(animate);
-  if (COUNT === 0) return;
-  const delta = Math.min(clock.getDelta(), 0.035);
-  const time = clock.elapsedTime;
-  const pointerWorld = new THREE.Vector3(pointer.x * bounds.x, pointer.y * bounds.y, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, 1, 1, 3000);
+  camera.position.z = 350;
 
-  for (let i = 0; i < birds.length; i++) {
-    const bird = birds[i];
-    const position = bird.group.position;
-    const cohesion = new THREE.Vector3();
-    const separation = new THREE.Vector3();
-    let neighbours = 0;
+  // ---------- Shaders ----------
+  const velocityShader = /* glsl */ `
+    uniform float time;
+    uniform float delta;
+    uniform float separationDistance;
+    uniform float alignmentDistance;
+    uniform float cohesionDistance;
+    uniform vec3 predator;
+    const float PI = 3.141592653589793;
+    const float PI_2 = PI * 2.0;
+    const float UPPER_BOUNDS = BOUNDS;
+    const float SPEED_LIMIT = 9.0;
 
-    for (let j = 0; j < birds.length; j++) {
-      if (i === j) continue;
-      const other = birds[j].group.position;
-      const distance = position.distanceTo(other);
-      if (distance < 3.0) { cohesion.add(other); neighbours++; }
-      if (distance > 0.001 && distance < 1.05) separation.add(position.clone().sub(other).normalize().divideScalar(distance));
-    }
-    if (neighbours) cohesion.divideScalar(neighbours).sub(position).multiplyScalar(0.12);
+    void main() {
+      float width = resolution.x;
+      float height = resolution.y;
+      float zoneRadius = separationDistance + alignmentDistance + cohesionDistance;
+      float separationThresh = separationDistance / zoneRadius;
+      float alignmentThresh = (separationDistance + alignmentDistance) / zoneRadius;
+      float zoneRadiusSquared = zoneRadius * zoneRadius;
 
-    const steer = new THREE.Vector3();
-    steer.add(cohesion).addScaledVector(separation, 0.72);
-    steer.x += Math.sin(time * 0.34 + bird.seed) * 0.10;
-    steer.y += Math.cos(time * 0.28 + bird.seed * 1.7) * 0.08;
+      vec2 uv = gl_FragCoord.xy / resolution.xy;
+      vec3 selfPosition = texture2D(texturePosition, uv).xyz;
+      vec3 selfVelocity = texture2D(textureVelocity, uv).xyz;
+      vec3 velocity = selfVelocity;
+      float limit = SPEED_LIMIT;
+      float f, dist, distSquared, percent;
+      vec3 dir, birdPosition, birdVelocity;
 
-    // Gently steer away from the pointer when it is inside the hero area.
-    if (pointer.x < 2 && pointer.y < 2) {
-      const away = position.clone().sub(pointerWorld);
-      const distance = away.length();
-      if (distance < 3.4) steer.add(away.normalize().multiplyScalar((3.4 - distance) * 0.42));
-    }
+      // Pointer acts as a "predator": nearby birds scatter away from it
+      dir = predator * UPPER_BOUNDS - selfPosition;
+      dir.z = 0.;
+      dist = length(dir);
+      distSquared = dist * dist;
+      float preyRadius = 150.0;
+      float preyRadiusSq = preyRadius * preyRadius;
+      if (dist < preyRadius) {
+        f = (distSquared / preyRadiusSq - 1.0) * delta * 100.;
+        velocity += normalize(dir) * f;
+        limit += 5.0;
+      }
 
-    // Soft boundary steering keeps the flock in view.
-    if (position.x > bounds.x) steer.x -= 1.0;
-    if (position.x < -bounds.x) steer.x += 1.0;
-    if (position.y > bounds.y) steer.y -= 0.8;
-    if (position.y < -bounds.y) steer.y += 0.8;
-    if (position.z > bounds.z) steer.z -= 0.25;
-    if (position.z < -bounds.z) steer.z += 0.25;
+      // Gently pull the flock towards the centre
+      dir = selfPosition;
+      dir.y *= 2.5;
+      velocity -= normalize(dir) * delta * 5.;
 
-    bird.velocity.addScaledVector(steer, delta).clampLength(0.55, 1.65);
-    position.addScaledVector(bird.velocity, delta * 1.65);
-    bird.group.rotation.z = Math.atan2(bird.velocity.y, bird.velocity.x) * 0.42;
-    bird.group.rotation.y = -bird.velocity.z * 0.25;
+      for (float y = 0.0; y < height; y++) {
+        for (float x = 0.0; x < width; x++) {
+          vec2 ref = vec2(x + 0.5, y + 0.5) / resolution.xy;
+          birdPosition = texture2D(texturePosition, ref).xyz;
+          dir = birdPosition - selfPosition;
+          dist = length(dir);
+          if (dist < 0.0001) continue;
+          distSquared = dist * dist;
+          if (distSquared > zoneRadiusSquared) continue;
+          percent = distSquared / zoneRadiusSquared;
 
-    const flap = Math.sin(time * 8.5 + bird.phase) * 0.58;
-    bird.leftWing.rotation.z = -flap;
-    bird.rightWing.rotation.z = flap;
+          if (percent < separationThresh) {                 // separation
+            f = (separationThresh / percent - 1.0) * delta;
+            velocity -= normalize(dir) * f;
+          } else if (percent < alignmentThresh) {           // alignment
+            float adjusted = (percent - separationThresh) / (alignmentThresh - separationThresh);
+            birdVelocity = texture2D(textureVelocity, ref).xyz;
+            f = (0.5 - cos(adjusted * PI_2) * 0.5 + 0.5) * delta;
+            velocity += normalize(birdVelocity) * f;
+          } else {                                          // cohesion
+            float threshDelta = 1.0 - alignmentThresh;
+            float adjusted = threshDelta == 0. ? 1. : (percent - alignmentThresh) / threshDelta;
+            f = (0.5 - (cos(adjusted * PI_2) * -0.5 + 0.5)) * delta;
+            velocity += normalize(dir) * f;
+          }
+        }
+      }
+
+      if (length(velocity) > limit) velocity = normalize(velocity) * limit;
+      gl_FragColor = vec4(velocity, 1.0);
+    }`;
+
+  const positionShader = /* glsl */ `
+    uniform float time;
+    uniform float delta;
+    void main() {
+      vec2 uv = gl_FragCoord.xy / resolution.xy;
+      vec4 tmpPos = texture2D(texturePosition, uv);
+      vec3 position = tmpPos.xyz;
+      vec3 velocity = texture2D(textureVelocity, uv).xyz;
+      float phase = tmpPos.w;
+      phase = mod(phase + delta + length(velocity.xz) * delta * 3. + max(velocity.y, 0.0) * delta * 6., 62.83);
+      gl_FragColor = vec4(position + velocity * delta * 15., phase);
+    }`;
+
+  const birdVertexShader = /* glsl */ `
+    attribute vec2 reference;
+    attribute float birdVertex;
+    attribute vec3 birdColor;
+    uniform sampler2D texturePosition;
+    uniform sampler2D textureVelocity;
+    varying vec3 vColor;
+    varying float z;
+
+    void main() {
+      vec4 tmpPos = texture2D(texturePosition, reference);
+      vec3 pos = tmpPos.xyz;
+      vec3 velocity = normalize(texture2D(textureVelocity, reference).xyz);
+      vec3 newPosition = position;
+
+      if (birdVertex == 4.0 || birdVertex == 7.0) {
+        newPosition.y = sin(tmpPos.w) * 5.;     // flap wing tips
+      }
+      newPosition = mat3(modelMatrix) * newPosition;
+
+      velocity.z *= -1.;
+      float xz = length(velocity.xz);
+      float x = sqrt(1. - velocity.y * velocity.y);
+      float cosry = velocity.x / xz;
+      float sinry = velocity.z / xz;
+      float cosrz = x;
+      float sinrz = velocity.y;
+      mat3 maty = mat3(cosry, 0, -sinry, 0, 1, 0, sinry, 0, cosry);
+      mat3 matz = mat3(cosrz, sinrz, 0, -sinrz, cosrz, 0, 0, 0, 1);
+      newPosition = maty * matz * newPosition;
+      newPosition += pos;
+
+      z = newPosition.z;
+      vColor = birdColor;
+      gl_Position = projectionMatrix * viewMatrix * vec4(newPosition, 1.0);
+    }`;
+
+  // Same depth shading as the example (far birds fade), tinted with the site's accent colours
+  const birdFragmentShader = /* glsl */ `
+    varying vec3 vColor;
+    varying float z;
+    void main() {
+      float shade = 0.2 + (1000. - z) / 1000. * vColor.x;
+      vec3 mint = vec3(0.47, 0.88, 0.76);
+      vec3 blue = vec3(0.56, 0.66, 1.0);
+      vec3 tint = mix(blue, mint, vColor.y);
+      gl_FragColor = vec4(tint * (0.55 + shade), clamp(shade * 1.25, 0.15, 1.0));
+    }`;
+
+  // ---------- GPU computation ----------
+  const gpu = new GPUComputationRenderer(WIDTH, WIDTH, renderer);
+  const dtPosition = gpu.createTexture();
+  const dtVelocity = gpu.createTexture();
+
+  const pos = dtPosition.image.data;
+  for (let i = 0; i < pos.length; i += 4) {
+    pos[i] = Math.random() * BOUNDS - BOUNDS_HALF;
+    pos[i + 1] = Math.random() * BOUNDS - BOUNDS_HALF;
+    pos[i + 2] = Math.random() * BOUNDS - BOUNDS_HALF;
+    pos[i + 3] = 1;
   }
-  renderer.render(scene, camera);
-}
-if (!reducedMotion && COUNT > 0) animate();
-else renderer.render(scene, camera);
+  const vel = dtVelocity.image.data;
+  for (let i = 0; i < vel.length; i += 4) {
+    vel[i] = (Math.random() - 0.5) * 10;
+    vel[i + 1] = (Math.random() - 0.5) * 10;
+    vel[i + 2] = (Math.random() - 0.5) * 10;
+    vel[i + 3] = 1;
+  }
 
-window.addEventListener("pagehide", () => {
-  resizeObserver.disconnect();
-  renderer.dispose();
-  birds.forEach((bird) => scene.remove(bird.group));
-});
+  const velocityVariable = gpu.addVariable("textureVelocity", velocityShader, dtVelocity);
+  const positionVariable = gpu.addVariable("texturePosition", positionShader, dtPosition);
+  gpu.setVariableDependencies(velocityVariable, [positionVariable, velocityVariable]);
+  gpu.setVariableDependencies(positionVariable, [positionVariable, velocityVariable]);
+
+  const posU = positionVariable.material.uniforms;
+  const velU = velocityVariable.material.uniforms;
+  posU.time = { value: 0 };
+  posU.delta = { value: 0 };
+  velU.time = { value: 1 };
+  velU.delta = { value: 0 };
+  velU.separationDistance = { value: 20 };
+  velU.alignmentDistance = { value: 20 };
+  velU.cohesionDistance = { value: 20 };
+  velU.predator = { value: new THREE.Vector3(10000, 10000, 0) };
+  velocityVariable.material.defines.BOUNDS = BOUNDS.toFixed(2);
+  velocityVariable.wrapS = velocityVariable.wrapT = THREE.RepeatWrapping;
+  positionVariable.wrapS = positionVariable.wrapT = THREE.RepeatWrapping;
+
+  const error = gpu.init();
+  if (error !== null) {
+    console.warn("Bird animation disabled:", error);
+    canvas.style.display = "none";
+    return;
+  }
+
+  // ---------- Bird geometry (3 triangles per bird: body + 2 wings) ----------
+  const geometry = new THREE.BufferGeometry();
+  const tri = 3;
+  const points = BIRDS * tri * 3;
+  const vertices = new THREE.BufferAttribute(new Float32Array(points * 3), 3);
+  const colors = new THREE.BufferAttribute(new Float32Array(points * 3), 3);
+  const refs = new THREE.BufferAttribute(new Float32Array(points * 2), 2);
+  const birdVertex = new THREE.BufferAttribute(new Float32Array(points), 1);
+  geometry.setAttribute("position", vertices);
+  geometry.setAttribute("birdColor", colors);
+  geometry.setAttribute("reference", refs);
+  geometry.setAttribute("birdVertex", birdVertex);
+
+  const shape = [0, 0, -20, 0, 4, -20, 0, 0, 30,      // body
+                 0, 0, -15, -20, 0, 0, 0, 0, 15,      // left wing
+                 0, 0, 15, 20, 0, 0, 0, 0, -15];      // right wing
+  let k = 0;
+  for (let b = 0; b < BIRDS; b++) for (let n = 0; n < shape.length; n++) vertices.array[k++] = shape[n];
+
+  const shadeOf = new Float32Array(BIRDS).map(() => 0.4 + Math.random() * 0.4); // brightness per bird
+  const tintOf = new Float32Array(BIRDS).map(() => Math.random());               // blue-to-mint mix per bird
+  for (let v = 0; v < points; v++) {
+    const bird = Math.floor(v / 9);
+    colors.array[v * 3] = shadeOf[bird];
+    colors.array[v * 3 + 1] = tintOf[bird];
+    colors.array[v * 3 + 2] = 0;
+    refs.array[v * 2] = (bird % WIDTH) / WIDTH;
+    refs.array[v * 2 + 1] = Math.floor(bird / WIDTH) / WIDTH;
+    birdVertex.array[v] = v % 9;
+  }
+  geometry.scale(0.2, 0.2, 0.2);
+
+  const material = new THREE.ShaderMaterial({
+    uniforms: { texturePosition: { value: null }, textureVelocity: { value: null } },
+    vertexShader: birdVertexShader,
+    fragmentShader: birdFragmentShader,
+    side: THREE.DoubleSide,
+    transparent: true
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.rotation.y = Math.PI / 2;
+  mesh.matrixAutoUpdate = false;
+  mesh.frustumCulled = false;
+  mesh.updateMatrix();
+  scene.add(mesh);
+
+  // ---------- Sizing ----------
+  function resize() {
+    const w = Math.max(1, hero.clientWidth);
+    const h = Math.max(1, hero.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(hero);
+  resize();
+
+  // ---------- Pointer (acts as the predator the birds avoid) ----------
+  function setPredator(x, y) {
+    const rect = hero.getBoundingClientRect();
+    const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    if (!inside) return velU.predator.value.set(10000, 10000, 0);
+    const ndcX = ((x - rect.left) / rect.width) * 2 - 1;
+    const ndcY = -(((y - rect.top) / rect.height) * 2 - 1);
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    velU.predator.value.set((ndcX * halfH * camera.aspect) / BOUNDS, (ndcY * halfH) / BOUNDS, 0);
+  }
+  addEventListener("pointermove", (e) => setPredator(e.clientX, e.clientY), { passive: true });
+  document.addEventListener("pointerleave", () => velU.predator.value.set(10000, 10000, 0));
+
+  // ---------- Loop (paused when hero is off-screen or tab is hidden) ----------
+  let last = performance.now();
+  let visible = true;
+  let running = false;
+
+  function frame(now) {
+    if (!visible || document.hidden) { running = false; return; }
+    requestAnimationFrame(frame);
+    const delta = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    posU.time.value = velU.time.value = now;
+    posU.delta.value = velU.delta.value = delta;
+    gpu.compute();
+    material.uniforms.texturePosition.value = gpu.getCurrentRenderTarget(positionVariable).texture;
+    material.uniforms.textureVelocity.value = gpu.getCurrentRenderTarget(velocityVariable).texture;
+    renderer.render(scene, camera);
+  }
+  function start() {
+    if (running || reducedMotion) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+
+  if (reducedMotion) {
+    // One still frame, no animation
+    posU.delta.value = velU.delta.value = 0.016;
+    gpu.compute();
+    material.uniforms.texturePosition.value = gpu.getCurrentRenderTarget(positionVariable).texture;
+    material.uniforms.textureVelocity.value = gpu.getCurrentRenderTarget(velocityVariable).texture;
+    renderer.render(scene, camera);
+    return;
+  }
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); }).observe(hero);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+  start();
+}
