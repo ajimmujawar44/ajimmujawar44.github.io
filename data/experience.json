@@ -1,0 +1,10 @@
+{"timeline":[
+ {"role":"Full Stack Data Science with Advanced Generative AI & Agentic AI","org":"Naresh IT","period":"Apr 2026 – Oct 2026","points":["End-to-end training in data ingestion, cleaning, EDA and visualization with Python, SQL, Pandas and Power BI.","Hands-on machine learning, deep learning (ANN, CNN, RNN, LSTM), NLP, LLMs, RAG, LangChain and AI agents."]},
+ {"role":"Generative AI Intern","org":"Prodigy Infotech","period":"Internship","points":["Built four Generative AI projects in Python: GPT-2 text generation, Stable Diffusion, pix2pix image translation and neural style transfer.","Applied Transformers, diffusion models and GANs with TensorFlow, Keras and Hugging Face."]},
+ {"role":"Data Science Intern","org":"Ausify Technology","period":"Internship","points":["Analyzed the Netflix dataset: EDA, cleaning, forecasting and classification with Python and Scikit-learn.","Built predictive models and studied viewership patterns."]}
+],
+"certificates":[
+ {"name":"Full Stack Data Science with Advanced Generative AI & Agentic AI","issuer":"Naresh IT","date":"Oct 2026","file":""},
+ {"name":"Generative AI Internship","issuer":"Prodigy Infotech","date":"","file":""},
+ {"name":"Data Science Internship","issuer":"Ausify Technology","date":"","file":""}
+]}
