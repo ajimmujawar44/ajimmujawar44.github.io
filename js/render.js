@@ -1,0 +1,36 @@
+// Builds the project cards, internship timeline and certificate list from /data/*.json
+const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const load = (p) => fetch(p).then((r) => r.json());
+
+export async function renderWork() {
+  const box = document.querySelector("#projects");
+  if (!box) return;
+  try {
+    const list = await load("data/projects.json");
+    box.innerHTML = list.map((p) => `
+      <article class="project">
+        <img src="${esc(p.thumb)}" alt="${esc(p.title)} preview" loading="lazy" width="1200" height="750">
+        <div class="project-body">
+          <span class="meta">${esc(p.date)}</span>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.desc)}</p>
+          <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+          <div class="links"><a href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}</div>
+        </div>
+      </article>`).join("");
+  } catch (e) { box.innerHTML = '<p class="gh-note">Projects could not load. Serve the site over http (see README).</p>'; }
+}
+
+export async function renderExperience() {
+  const tl = document.querySelector("#timeline"), cs = document.querySelector("#certs");
+  if (!tl || !cs) return;
+  try {
+    const d = await load("data/experience.json");
+    tl.innerHTML = d.timeline.map((j) => `
+      <div class="job"><h3>${esc(j.role)}</h3><div class="meta">${esc(j.org)} · ${esc(j.period)}</div>
+      <ul>${j.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+    cs.innerHTML = d.certificates.map((c) => `
+      <div class="cert"><b>${esc(c.name)}</b><span>${esc(c.issuer)}${c.date ? " · " + esc(c.date) : ""}</span>
+      ${c.file ? `<a href="${esc(c.file)}" target="_blank" rel="noopener">View certificate ↗</a>` : ""}</div>`).join("");
+  } catch (e) { tl.innerHTML = '<p class="gh-note">Experience could not load.</p>'; }
+}
