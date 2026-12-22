@@ -4,7 +4,8 @@
  {"role":"Data Science Intern","org":"Ausify Technology","period":"Internship","points":["Analyzed the Netflix dataset: EDA, cleaning, forecasting and classification with Python and Scikit-learn.","Built predictive models and studied viewership patterns."]}
 ],
 "certificates":[
- {"name":"Full Stack Data Science with Advanced Generative AI & Agentic AI","issuer":"Naresh IT","date":"Oct 2026","file":""},
- {"name":"Generative AI Internship","issuer":"Prodigy Infotech","date":"","file":""},
- {"name":"Data Science Internship","issuer":"Ausify Technology","date":"","file":""}
+ {"name":"Data Science Internship","issuer":"Ausify Technologies","date":"Nov 2026","file":"assets/images/certificates/Ausify_internship_certificate.png"},
+ {"name":"Full Stack Data Science Internship","issuer":"Cognifyz Technologies","date":"Jun 2026","file":"assets/images/certificates/Cognifiz_internship_certificate.png"},
+ {"name":"Generative AI Internship","issuer":"Prodigy Infotech","date":"Nov 2026","file":"assets/images/certificates/Prodigy%20infotech%20certificate.png"},
+ {"name":"Machine Learning Internship","issuer":"SaiKet Systems","date":"Nov 2026","file":"assets/images/certificates/saiket%20system%20certifiacte.png"}
 ]}
