@@ -25,12 +25,14 @@ export async function renderExperience() {
   const tl = document.querySelector("#timeline"), cs = document.querySelector("#certs");
   if (!tl || !cs) return;
   try {
-    const d = await load("data/experience.json");
+    const d = await load("data/experience.json?v=20261221-2");
     tl.innerHTML = d.timeline.map((j) => `
       <div class="job"><h3>${esc(j.role)}</h3><div class="meta">${esc(j.org)} · ${esc(j.period)}</div>
       <ul>${j.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
-    cs.innerHTML = d.certificates.map((c) => `
-      <div class="cert"><b>${esc(c.name)}</b><span>${esc(c.issuer)}${c.date ? " · " + esc(c.date) : ""}</span>
-      ${c.file ? `<a href="${esc(c.file)}" target="_blank" rel="noopener">View certificate ↗</a>` : ""}</div>`).join("");
+    cs.innerHTML = d.certificates.map((c, i) => `
+      <a class="cert" href="${esc(c.file)}" target="_blank" rel="noopener" style="--cert-index:${i}" aria-label="Open ${esc(c.name)} from ${esc(c.issuer)}">
+        <img src="${esc(c.file)}" alt="${esc(c.name)} certificate from ${esc(c.issuer)}" loading="lazy">
+        <span class="cert-caption"><span><b>${esc(c.name)}</b><span>${esc(c.issuer)}${c.date ? " · " + esc(c.date) : ""}</span></span><span class="cert-open" aria-hidden="true">↗</span></span>
+      </a>`).join("");
   } catch (e) { tl.innerHTML = '<p class="gh-note">Experience could not load.</p>'; }
 }
