@@ -1,4 +1,4 @@
-import { renderWork, renderExperience } from "./render.js?v=20261221-2";
+import { renderWork, renderExperience } from "./render.js?v=20261226-1";
 import { renderRepos } from "./github.js?v=20261221-2";
 import { initReveal } from "./reveal.js?v=20261221-3";
 import { renderToolkit } from "./toolkit.js?v=20261221-4";

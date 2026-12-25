@@ -6,16 +6,25 @@ export async function renderWork() {
   const box = document.querySelector("#projects");
   if (!box) return;
   try {
-    const list = await load("data/projects.json");
+    const list = await load("data/projects.json?v=20261226-1");
     box.innerHTML = list.map((p) => `
       <article class="project">
-        <img src="${esc(p.thumb)}" alt="${esc(p.title)} preview" loading="lazy" width="1200" height="750">
+        <div class="project-media">
+          <img src="${esc(p.thumb)}" alt="${esc(p.title)} thumbnail" loading="lazy" decoding="async" width="1672" height="941">
+        </div>
         <div class="project-body">
-          <span class="meta">${esc(p.date)}</span>
+          ${p.date ? `<span class="meta">${esc(p.date)}</span>` : ""}
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.desc)}</p>
+          ${p.highlights || p.modules || p.accuracyNote ? `
+            <details class="project-details">
+              <summary>Project highlights and dashboard</summary>
+              ${p.highlights ? `<ul>${p.highlights.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+              ${p.modules ? `<h4>Dashboard modules</h4><ul>${p.modules.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+              ${p.accuracyNote ? `<p class="project-note">${esc(p.accuracyNote)}</p>` : ""}
+            </details>` : ""}
           <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <div class="links"><a href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}</div>
+          <div class="links"><a href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : ""}</div>
         </div>
       </article>`).join("");
   } catch (e) { box.innerHTML = '<p class="gh-note">Projects could not load. Serve the site over http (see README).</p>'; }

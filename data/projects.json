@@ -1,7 +1,60 @@
 [
- {"title":"Agentic RAG IT Incident Investigator","date":"Nov 2026","desc":"Multi-agent system that reads logs, metrics and evidence to find the root cause of IT incidents. Uses MCP servers, evidence-aware RAG, JWT authentication and API rate limiting.","tags":["Python","FastAPI","LangChain","MCP","PostgreSQL","Grafana","React"],"thumb":"assets/images/projects/agentic-rag.svg","repo":"https://github.com/ajimmujawar44/agentic-rag-it-incident-investigator","live":"https://agentic-rag-it-incident-investigator.onrender.com"},
- {"title":"AI Traffic Enforcement & Smart Challan","date":"Sep 2026","desc":"Detects traffic violations in images and video, reads license plates with OCR and automates violation analysis.","tags":["Python","OpenCV","YOLO","OCR","Streamlit"],"thumb":"assets/images/projects/traffic-challan.svg","repo":"https://github.com/ajimmujawar44/AI-Traffic-Enforcement-Smart-Challan-Management-System"},
- {"title":"LLM Guardrails & AI Safety Framework","date":"Aug 2026","desc":"API-based guardrails that block prompt injection, jailbreak attempts and leaks of personal data, with automated tests for each security control.","tags":["Python","FastAPI","Gemini","Pytest","PII Detection"],"thumb":"assets/images/projects/llm-guardrails.svg","repo":"https://github.com/ajimmujawar44"},
- {"title":"CrewAI Laptop Recommendation System","date":"2026","desc":"A team of AI agents that compares laptops against a buyer's requirements and recommends the best fit.","tags":["CrewAI","Python","AI Agents"],"thumb":"assets/images/projects/crewai-laptop.svg","repo":"https://github.com/ajimmujawar44/CrewAI-Laptop-Recommendation-System"},
- {"title":"Enterprise PDF Document Intelligence & RAG Chatbot","date":"2026","desc":"Ask questions about PDF documents. Text is chunked, embedded and retrieved to ground each answer.","tags":["LangChain","ChromaDB","Hugging Face","Gradio"],"thumb":"assets/images/projects/pdf-rag.svg","repo":"https://github.com/ajimmujawar44"}
+  {
+    "title": "Agentic RAG IT Incident Investigator",
+    "date": "Nov 2026",
+    "desc": "Multi-agent system that reads logs, metrics and evidence to find the root cause of IT incidents. Uses MCP servers, evidence-aware RAG, JWT authentication and API rate limiting.",
+    "tags": ["Python", "FastAPI", "LangChain", "MCP", "PostgreSQL", "Grafana", "React"],
+    "thumb": "assets/thumbnail/Agentic RAG Incident Investigator.png",
+    "repo": "https://github.com/ajimmujawar44/agentic-rag-it-incident-investigator"
+  },
+  {
+    "title": "AI Traffic Enforcement & Smart Challan",
+    "date": "Sep 2026",
+    "desc": "Detects traffic violations in images and video, reads license plates with OCR and automates violation analysis.",
+    "tags": ["Python", "OpenCV", "YOLO", "OCR", "Streamlit"],
+    "thumb": "assets/thumbnail/AI_Traffic_Management_system.png",
+    "repo": "https://github.com/ajimmujawar44/AI-Traffic-Enforcement-Smart-Challan-Management-System"
+  },
+  {
+    "title": "LLM Guardrails & AI Safety Framework",
+    "date": "Aug 2026",
+    "desc": "API-based guardrails that block prompt injection, jailbreak attempts and leaks of personal data, with automated tests for each security control.",
+    "tags": ["Python", "FastAPI", "Gemini", "Pytest", "PII Detection"],
+    "thumb": "assets/thumbnail/LLM Guardrails_ Safe AI Applications.png",
+    "repo": "https://github.com/ajimmujawar44/LLM-Guardrails-Enterprise-AI-Responsible-AI"
+  },
+  {
+    "title": "CrewAI Laptop Recommendation System",
+    "date": "2026",
+    "desc": "A team of AI agents that compares laptops against a buyer's requirements and recommends the best fit.",
+    "tags": ["CrewAI", "Python", "AI Agents"],
+    "thumb": "assets/thumbnail/AI-Powered Laptop Recommendations.png",
+    "repo": "https://github.com/ajimmujawar44/CrewAI-Laptop-Recommendation-System"
+  },
+  {
+    "title": "Enterprise PDF Document Intelligence & RAG Chatbot",
+    "date": "2026",
+    "desc": "Ask questions about PDF documents. Text is chunked, embedded and retrieved to ground each answer.",
+    "tags": ["LangChain", "ChromaDB", "Hugging Face", "Gradio"],
+    "thumb": "assets/thumbnail/PDF_RAG_CHATBOT (1).png",
+    "repo": "https://github.com/ajimmujawar44/Enterprise-PDF-Document-Intelligence-RAG-Chatbot"
+  },
+  {
+    "title": "Customer Churn Analytics – SQL & Power BI",
+    "desc": "An end-to-end telecom customer churn analytics project using SQL and Power BI. Cleaned and transformed customer data, analyzed churn patterns, identified high-risk customer segments, and developed a four-page interactive dashboard to uncover churn drivers, quantify revenue loss, and support data-driven customer retention strategies.",
+    "tags": ["SQL", "Microsoft Power BI", "DAX", "Python (Optional Data Validation)", "Data Cleaning", "Data Analysis", "Data Visualization", "Business Intelligence"],
+    "thumb": "assets/thumbnail/Customer Churn Analytics Dashboard.png",
+    "repo": "https://github.com/ajimmujawar44/customer-churn-analytics-powerbi-sql",
+    "highlights": [
+      "Analyzed 7,043 telecom customers.",
+      "Identified 1,869 churned customers and calculated an overall churn rate of 26.54%.",
+      "Quantified annual revenue lost at approximately $1.67M.",
+      "Identified 950 high-risk active customers.",
+      "Used what-if analysis to estimate potential savings from churn reduction; these are planning estimates, not guaranteed financial results.",
+      "Analyzed churn by contract type, tenure, payment method, internet service, and other customer segments.",
+      "Created four interactive Power BI dashboard pages."
+    ],
+    "modules": ["Executive Overview", "Why They Leave", "Action Plan", "Geographic View"],
+    "accuracyNote": "The churn score comes from the IBM dataset; a separate churn prediction model was not trained."
+  }
 ]
