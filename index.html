@@ -216,8 +216,26 @@
     </div></section>
   </main>
 
-  <div class="light-stage" aria-hidden="true"><canvas id="light-canvas"></canvas></div>
   <footer class="site-footer">
+    <svg class="footer-atmosphere" aria-hidden="true" focusable="false" viewBox="0 0 1440 500" preserveAspectRatio="none">
+      <g class="footer-wave footer-wave--back">
+        <path d="M-60 300C160 235 300 355 520 300S880 235 1080 300s280 65 420 0"/>
+        <path d="M-60 345C160 280 300 400 520 345S880 280 1080 345s280 65 420 0"/>
+      </g>
+      <g class="footer-wave footer-wave--front">
+        <path d="M-60 365C170 320 310 405 530 365S890 320 1090 365s280 45 410 0"/>
+      </g>
+      <g class="footer-particles">
+        <circle cx="92" cy="248" r="1.7" style="--delay:-2s"/><circle cx="184" cy="405" r="1.4" style="--delay:-7s"/>
+        <circle cx="278" cy="286" r="2" style="--delay:-4s"/><circle cx="365" cy="444" r="1.5" style="--delay:-9s"/>
+        <circle cx="462" cy="230" r="1.6" style="--delay:-5s"/><circle cx="556" cy="412" r="1.8" style="--delay:-1s"/>
+        <circle cx="646" cy="268" r="1.4" style="--delay:-8s"/><circle cx="734" cy="450" r="1.7" style="--delay:-3s"/>
+        <circle cx="824" cy="220" r="1.8" style="--delay:-6s"/><circle cx="918" cy="390" r="1.5" style="--delay:-10s"/>
+        <circle cx="1012" cy="254" r="1.7" style="--delay:-4s"/><circle cx="1104" cy="442" r="1.4" style="--delay:-7s"/>
+        <circle cx="1195" cy="282" r="1.9" style="--delay:-2s"/><circle cx="1285" cy="410" r="1.6" style="--delay:-9s"/>
+        <circle cx="1370" cy="238" r="1.5" style="--delay:-5s"/>
+      </g>
+    </svg>
     <div class="wrap site-footer-inner">
       <h2 class="footer-title">Let's Connect</h2>
       <p class="footer-intro">Find me on social platforms or drop me an email.</p>
@@ -255,7 +273,6 @@
   <button class="totop" id="totop" aria-label="Back to top">↑</button>
 
   <script type="module" src="js/birds.js?v=20261221-5"></script>
-  <script type="module" src="js/anamorphic.js"></script>
   <script type="module" src="js/main.js?v=20261221-6"></script>
 </body>
 </html>
