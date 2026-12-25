@@ -3,228 +3,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ajim Mujawar – Data Scientist and AI/ML Engineer specializing in Python, Machine Learning, Generative AI, Agentic AI, LLMs, RAG systems and AI agents.">
+  <title>Ajim Mujawar | Data Scientist &amp; AI/ML Engineer</title>
+  <meta name="description" content="Ajim Mujawar – Data Scientist and AI/ML Engineer building RAG systems, AI agents, LLM applications and computer-vision tools with Python.">
   <meta name="author" content="Ajim Mujawar">
   <meta name="robots" content="index, follow">
-  <title>Ajim Mujawar | Data Scientist &amp; AI/ML Engineer</title>
   <link rel="canonical" href="https://ajimmujawar44.github.io/">
-
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ajim Mujawar | Data Scientist &amp; AI/ML Engineer">
-  <meta property="og:description" content="Explore Ajim Mujawar's portfolio featuring Machine Learning, Generative AI, Agentic AI, LLMs, RAG systems and practical AI projects.">
+  <meta property="og:description" content="Machine Learning, Generative AI, Agentic AI, LLMs and RAG projects by Ajim Mujawar.">
   <meta property="og:url" content="https://ajimmujawar44.github.io/">
-  <meta property="og:site_name" content="Ajim Mujawar Portfolio">
   <meta property="og:image" content="https://ajimmujawar44.github.io/og-image.png">
-  <meta property="og:image:width" content="1648">
-  <meta property="og:image:height" content="928">
-  <meta property="og:image:alt" content="Ajim Mujawar - Data Scientist and AI/ML Engineer">
-
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ajim Mujawar | Data Scientist &amp; AI/ML Engineer">
-  <meta name="twitter:description" content="Data Scientist and AI/ML Engineer building practical AI applications, RAG systems and AI agents.">
-  <meta name="twitter:image" content="https://ajimmujawar44.github.io/og-image.png">
-
   <meta name="theme-color" content="#0b1020">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ajim Mujawar",
-    "url": "https://ajimmujawar44.github.io/",
-    "jobTitle": ["Data Scientist", "AI/ML Engineer", "Generative AI Developer"],
-    "description": "Data Scientist and AI/ML Engineer focused on Machine Learning, Generative AI, Agentic AI, LLMs, and RAG systems.",
-    "sameAs": [
-      "https://github.com/ajimmujawar44",
-      "https://in.linkedin.com/in/ajim-mujawar-data-scientist"
-    ],
-    "knowsAbout": ["Python", "SQL", "Machine Learning", "Deep Learning", "Natural Language Processing", "Generative AI", "Agentic AI", "Large Language Models", "Retrieval-Augmented Generation"]
-  }
+  {"@context":"https://schema.org","@type":"Person","name":"Ajim Mujawar","url":"https://ajimmujawar44.github.io/","jobTitle":"Data Scientist and AI/ML Engineer","email":"mailto:ajimmujawar44@gmail.com","sameAs":["https://github.com/ajimmujawar44","https://www.linkedin.com/in/ajim-mujawar-data-scientist/"]}
   </script>
-
-  <!-- "three/addons/" is required for GPUComputationRenderer (used by birds.js) -->
   <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    }
-  }
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <style>
-    :root{--bg:#0b1020;--panel:#111a2e;--panel2:#151f36;--text:#edf2ff;--muted:#a8b3cc;--line:#26334e;--accent:#79e0c3;--accent2:#8ea8ff;--max:1120px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#182847 0,transparent 34%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
-    a{color:inherit;text-decoration:none}a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-    nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .navin{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.5px}.brand span{color:var(--accent)}
-    .navlinks{display:flex;gap:25px;color:var(--muted);font-size:.93rem}.navlinks a:hover{color:var(--accent)}
-
-    /* Hero: full-width section so the birds fly edge to edge */
-    .hero-section{position:relative;isolation:isolate;overflow:hidden}
-    #bird-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;
-      -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-    .hero{position:relative;z-index:1;min-height:600px;padding:100px 0 88px;display:grid;grid-template-columns:1.45fr .55fr;gap:50px;align-items:center}
-    .hero-copy{max-width:760px}
-    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.76rem}
-    h1,h2,h3{font-family:"Space Grotesk";line-height:1.15}h1{font-size:clamp(2.6rem,6vw,4.8rem);letter-spacing:-2.5px;margin:18px 0}
-    h1 em{font-style:normal;color:var(--accent)}.lead{font-size:1.12rem;color:var(--muted);max-width:690px}
-    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{padding:12px 18px;border-radius:10px;font-weight:700;border:1px solid var(--line);display:inline-flex;gap:9px;align-items:center;transition:transform .2s,border-color .2s}
-    .primary{background:var(--accent);color:#07131b;border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}.secondary{background:rgba(11,16,32,.55);backdrop-filter:blur(6px)}.secondary:hover{border-color:var(--accent)}
-
-    /* Circular profile photo */
-    .photo{position:relative;width:min(320px,72vw);aspect-ratio:1;border-radius:50%;justify-self:center;background:rgba(142,168,255,.14);box-shadow:0 0 70px rgba(121,224,195,.22)}
-    .photo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 45%,var(--accent2),var(--accent));animation:spin 4s linear infinite}
-    .photo-inner{position:absolute;inset:11px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#17243d,#10182a);display:grid;place-items:center;font:700 4.8rem "Space Grotesk";color:var(--accent)}
-    .photo-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    /* Skill cards */
-    .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .skill-card{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--panel),#0f1729);border:1px solid var(--line);border-radius:18px;padding:26px 24px 24px;transition:transform .25s,border-color .25s,box-shadow .25s}
-    .skill-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-    .skill-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(121,224,195,.08)}
-    .skill-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.skill-head h3{margin:0;font-size:1.1rem}
-    .skill-card .tag{transition:color .2s,border-color .2s,transform .2s}.skill-card .tag:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
-
-    section{padding:70px 0;border-top:1px solid #26334e88}.section-head{margin-bottom:28px}.section-head h2{font-size:2rem;margin:8px 0}.section-head p{color:var(--muted);max-width:720px;margin:0}
-    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px}.panel p{color:var(--muted);margin:0}
-    .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:16px;background:var(--panel2);border-radius:12px}.fact b{display:block;color:var(--accent);font:600 1.3rem "Space Grotesk"}.fact span{color:var(--muted);font-size:.88rem}
-    .tags{display:flex;flex-wrap:wrap;gap:10px}.tag{border:1px solid var(--line);background:#121d32;color:#dce6fb;border-radius:999px;padding:8px 13px;font-size:.9rem}
-    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{background:linear-gradient(145deg,var(--panel),#0f1729);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;min-height:245px;transition:transform .25s,border-color .25s}
-    .project:hover{transform:translateY(-4px);border-color:var(--accent)}
-    .project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.project-icon{width:42px;height:42px;border-radius:12px;background:#1e3850;display:grid;place-items:center;color:var(--accent);font-size:1.2rem}
-    .project h3{font-size:1.2rem;margin:17px 0 9px}.project p{color:var(--muted);margin:0 0 17px;font-size:.95rem}.project .tags{margin-top:auto}.project .tag{font-size:.78rem;padding:5px 9px}
-    .project-links{display:flex;gap:16px;margin-top:18px;font-size:.9rem;font-weight:700;color:var(--accent)}.project-links a:hover{text-decoration:underline}
-    .contact{display:flex;align-items:center;justify-content:space-between;gap:25px}.contact p{color:var(--muted);max-width:650px}
-    /* Bottom anamorphic light visual */
-    .light-stage{position:relative;height:clamp(240px,32vw,360px);overflow:hidden;border-top:1px solid #26334e88;background:linear-gradient(#0b1020,#070b17)}
-    #light-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
-    footer{padding:28px 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:70px 0;min-height:0}.photo{width:250px}.about-grid,.projects,.skill-grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:.82rem}.contact{display:block}}
-    @media(max-width:460px){.wrap{width:min(var(--max),calc(100% - 28px))}.navin{height:auto;min-height:64px;align-items:flex-start;padding:17px 0;gap:12px;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.hero{padding-top:55px}h1{letter-spacing:-1.5px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.project,.skill-card{transition:none}.photo::before{animation:none}}
-  </style>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="css/base.css?v=20261221">
+  <link rel="stylesheet" href="css/layout.css?v=20261221-13">
 </head>
 <body>
-  <nav><div class="wrap navin">
-    <a class="brand" href="#home">AJIM<span>.</span></a>
-    <div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <nav aria-label="Main navigation"><div class="wrap navin">
+    <a class="brand" href="#home" aria-label="Ajim Mujawar, home">AJIM<span>.</span></a>
+    <button class="menu-trigger" id="menu-open" aria-expanded="false" aria-controls="menu">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true">☰</span>
+    </button>
+    <div class="navbtns">
+      <a class="btn primary hire" href="mailto:ajimmujawar44@gmail.com?subject=Hiring%20inquiry">Hire me <span aria-hidden="true">↗</span></a>
+    </div>
   </div></nav>
+
+  <div class="menu" id="menu" role="dialog" aria-label="Site menu">
+    <button class="btn menu-close" id="menu-close">Close</button>
+    <a class="big" href="#about"><small>01</small>About</a>
+    <a class="big" href="#skills"><small>02</small>Skills</a>
+    <a class="big" href="#toolkit"><small>03</small>Toolkit</a>
+    <a class="big" href="#work"><small>04</small>Work</a>
+    <a class="big" href="#experience"><small>05</small>Experience</a>
+    <a class="big" href="#github"><small>06</small>GitHub</a>
+    <a class="big" href="#contact"><small>07</small>Contact</a>
+    <div class="menu-extra">
+      <a class="btn" href="assets/docs/Ajim-Mujawar-Resume.pdf" download>Resume</a>
+      <a class="btn primary" href="https://cal.com/azim-mujawar-dv21xr/30min" target="_blank" rel="noopener">Book my cal</a>
+      <a class="btn" href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ajim-mujawar-data-scientist/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
 
   <header class="hero-section" id="home">
     <canvas id="bird-canvas" aria-hidden="true"></canvas>
     <div class="wrap hero">
       <div class="hero-copy">
-        <div class="eyebrow">Data Science · Artificial Intelligence</div>
-        <h1>Hi, I'm Ajim <em>Mujawar.</em></h1>
-        <p class="lead">Data Scientist | AI/ML Engineer | Generative AI &amp; Agentic AI Developer. I build practical AI applications using Python, machine learning, LLMs, RAG and AI agents.</p>
+        <h1>Building AI that works in production.</h1>
+        <p class="lead">I'm Ajim Mujawar, a data scientist and AI/ML engineer. I build RAG systems, AI agents and computer-vision tools, and take them from raw data to a working API.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">Explore my projects ↗</a>
-          <a class="btn secondary" href="https://www.linkedin.com/in/ajim-mujawar-data-scientist/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-          <a class="btn secondary" href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="assets/docs/Ajim-Mujawar-Resume.pdf" download>Resume</a>
         </div>
       </div>
-      <div class="photo">
-        <div class="photo-inner">
-          <span aria-hidden="true">AM</span>
-          <img src="assets/profile.png" alt="Portrait of Ajim Mujawar" width="400" height="400" onerror="this.remove()">
-        </div>
-      </div>
+      <div class="photo"><div class="photo-inner"><img src="assets/images/profile.jpg" alt="Portrait of Ajim Mujawar" width="640" height="640"></div></div>
     </div>
   </header>
 
   <main>
     <section id="about"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">A little about me</div><h2>About</h2></div>
-      <div class="about-grid">
-        <div class="panel"><p>I am a Mechanical Engineering graduate who has transitioned into Data Science and Artificial Intelligence. I am focused on developing my skills in machine learning, deep learning and Generative AI by building hands-on projects. I enjoy exploring how AI can help solve practical business and technical problems, especially through LLM applications, retrieval-augmented generation and multi-agent workflows.</p></div>
-        <div class="facts">
-          <div class="fact"><b>Python</b><span>Core programming</span></div>
-          <div class="fact"><b>AI / ML</b><span>Model development</span></div>
-          <div class="fact"><b>RAG</b><span>Knowledge-grounded AI</span></div>
-          <div class="fact"><b>Agents</b><span>Agentic workflows</span></div>
+      <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+      <div class="about">
+        <div class="portrait"><img src="assets/images/portrait-bw.jpg" alt="Ajim Mujawar standing in a bright office" loading="lazy" width="1000" height="1500"></div>
+        <div class="about-copy">
+          <p class="about-role">Data Scientist <span aria-hidden="true">·</span> AI/ML Engineer <span aria-hidden="true">·</span> Generative AI Developer</p>
+          <p class="big">I’m Ajim Mujawar, a mechanical engineering graduate who transitioned into data science and artificial intelligence.</p>
+          <p>My engineering background gives me a practical, systems-oriented way to approach real-world business problems: understand the constraints, work carefully with the data, and build solutions that are useful beyond a demo. Through learning, projects, and technical implementations, I’ve explored analytics, machine learning, NLP, computer vision, and generative AI.</p>
+          <div class="about-facts">
+            <article class="about-fact">
+              <span class="fact-label">Education</span>
+              <p>B.E. in Mechanical Engineering, Solapur University <strong>· CGPA 8.3/10</strong></p>
+            </article>
+            <article class="about-fact">
+              <span class="fact-label">Technical interests</span>
+              <p>Data analytics, ML and deep learning, NLP, computer vision, GenAI and LLMs, RAG, and agentic AI.</p>
+            </article>
+            <article class="about-fact">
+              <span class="fact-label">Project-based experience</span>
+              <p>Hands-on learning and implementation across data analysis, predictive modeling, vision, RAG, and AI-agent projects.</p>
+            </article>
+            <article class="about-fact">
+              <span class="fact-label">Current focus</span>
+              <p>Building practical LLM and RAG workflows, agentic systems, and dependable API integrations.</p>
+            </article>
+          </div>
         </div>
       </div>
     </div></section>
 
-    <section id="skills"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Tools &amp; technologies</div><h2>Technical Skills</h2><p>Technologies and concepts I work with and continue to develop.</p></div>
+    <section id="skills" class="skills-section"><div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>Skills</h2></div>
+      <p class="skills-lead">A focused toolkit for exploring data, developing intelligent systems, and shipping useful applications.</p>
       <div class="skill-grid">
         <article class="skill-card">
-          <div class="skill-head"><div class="project-icon">⌨</div><h3>Programming &amp; Data</h3></div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">NumPy</span><span class="tag">Pandas</span></div>
+          <div class="skill-card-head">
+            <svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+            <h3>Programming &amp; Database</h3>
+          </div>
+          <div class="skill-tags"><span>Python</span><span>SQL</span></div>
         </article>
         <article class="skill-card">
-          <div class="skill-head"><div class="project-icon">◉</div><h3>Machine Learning</h3></div>
-          <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span><span class="tag">Computer Vision</span></div>
+          <div class="skill-card-head">
+            <svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/><path d="M16 6h4v4"/></svg>
+            <h3>Data Science &amp; Machine Learning</h3>
+          </div>
+          <div class="skill-tags"><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Machine Learning</span><span>Deep Learning</span></div>
         </article>
         <article class="skill-card">
-          <div class="skill-head"><div class="project-icon">✦</div><h3>Generative AI &amp; Agents</h3></div>
-          <div class="tags"><span class="tag">Generative AI</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">CrewAI</span></div>
+          <div class="skill-card-head">
+            <svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m19 3 .8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3Z"/></svg>
+            <h3>AI &amp; Generative AI</h3>
+          </div>
+          <div class="skill-tags"><span>Generative AI</span><span>LLMs</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>AI Agents</span><span>Agentic AI</span><span>NLP</span></div>
         </article>
         <article class="skill-card">
-          <div class="skill-head"><div class="project-icon">⚙</div><h3>Backend &amp; Vector Search</h3></div>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">ChromaDB</span></div>
-        </article>
-      </div>
-      </div></section>
-
-    <section id="projects"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Selected work</div><h2>Featured Projects</h2><p>A selection of AI, machine learning and software projects. Explore the repositories for implementation details.</p></div>
-      <div class="projects">
-        <article class="project">
-          <div class="project-top"><div class="project-icon">✦</div><span class="tag">Agentic AI · RAG</span></div>
-          <h3>Agentic RAG IT Incident Investigator</h3>
-          <p>A multi-agent incident investigation application designed to analyze technical evidence such as logs and metrics and support root-cause analysis with evidence-aware RAG workflows.</p>
-          <div class="tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">FastAPI</span></div>
-          <div class="project-links"><a href="https://github.com/ajimmujawar44/agentic-rag-it-incident-investigator" target="_blank" rel="noopener">GitHub ↗</a><a href="https://agentic-rag-it-incident-investigator.onrender.com" target="_blank" rel="noopener">Live API ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-top"><div class="project-icon">⌘</div><span class="tag">Multi-agent AI</span></div>
-          <h3>CrewAI Laptop Recommendation System</h3>
-          <p>An AI-powered laptop recommendation project using a multi-agent approach to help users explore laptop options based on their requirements.</p>
-          <div class="tags"><span class="tag">CrewAI</span><span class="tag">Python</span><span class="tag">AI Agents</span></div>
-          <div class="project-links"><a href="https://github.com/ajimmujawar44/CrewAI-Laptop-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-top"><div class="project-icon">▦</div><span class="tag">AI Application</span></div>
-          <h3>AI Traffic Enforcement &amp; Smart Challan</h3>
-          <p>A project exploring AI-assisted traffic enforcement and smart challan management.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">AI</span></div>
-          <div class="project-links"><a href="https://github.com/ajimmujawar44/AI-Traffic-Enforcement-Smart-Challan-Management-System" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-top"><div class="project-icon">◈</div><span class="tag">LLM · RAG</span></div>
-          <h3>Enterprise PDF Document Intelligence &amp; RAG Chatbot</h3>
-          <p>A document question-answering application using PDF processing, text chunking, embeddings and retrieval-augmented generation.</p>
-          <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Hugging Face</span><span class="tag">Gradio</span></div>
-          <div class="project-links"><a href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">Find repository on GitHub ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-top"><div class="project-icon">⌁</div><span class="tag">AI Safety</span></div>
-          <h3>LLM Guardrails</h3>
-          <p>A project focused on guardrail concepts for improving the reliability and safer behavior of LLM-powered applications.</p>
-          <div class="tags"><span class="tag">LLMs</span><span class="tag">Generative AI</span><span class="tag">Python</span></div>
-          <div class="project-links"><a href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">Find repository on GitHub ↗</a></div>
+          <div class="skill-card-head">
+            <svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 7 17 4l3 3-3 3M13 8l3 3-7 7a2.1 2.1 0 0 1-3-3l7-7ZM5 5l3-2 3 3-2 3M4 10l4 4"/></svg>
+            <h3>Tools &amp; Technologies</h3>
+          </div>
+          <div class="skill-tags"><span>Git</span><span>GitHub</span><span>FastAPI</span><span>Vector Databases</span></div>
         </article>
       </div>
     </div></section>
 
+    <section id="toolkit" class="toolkit-section">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">03</span><h2>Toolkit</h2></div>
+        <p class="toolkit-lead">The languages, data stack, AI frameworks and tools I use to build practical products.</p>
+        <div class="toolkit-display">
+          <div class="orbit-area">
+            <div class="orbit-stage" id="tool-orbit" role="group" aria-label="Orbiting technology tags">
+              <span class="orbit-ring ring-one" aria-hidden="true"></span>
+              <span class="orbit-ring ring-two" aria-hidden="true"></span>
+              <span class="orbit-ring ring-three" aria-hidden="true"></span>
+            </div>
+            <p class="orbit-hint">33 dependencies · hover a tag to pause and inspect</p>
+          </div>
+          <div class="dep-panel">
+            <div class="dep-panel-head"><span>package.json</span><span id="tool-count">33 dependencies</span></div>
+            <div class="dep-filters" id="tool-filters" role="group" aria-label="Filter toolkit dependencies"></div>
+            <div class="dep-code" id="tool-code" role="region" aria-label="Toolkit dependency listing"></div>
+          </div>
+        </div>
+        <p class="sr-only" id="toolkit-summary"></p>
+        <div class="tool-marquee marquee-primary" id="tool-marquee-primary" aria-hidden="true"></div>
+        <div class="tool-marquee marquee-secondary" id="tool-marquee-secondary" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="work"><div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Selected work</h2></div>
+      <div class="projects" id="projects"></div>
+    </div></section>
+
+    <section id="experience"><div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>Experience &amp; certificates</h2></div>
+      <div class="exp">
+        <div class="timeline" id="timeline"></div>
+        <div class="experience-visuals">
+          <div class="certs" id="certs" role="group" aria-label="Certificates"></div>
+          <a class="resume-card" href="assets/docs/Ajim-Mujawar-Resume.pdf" target="_blank" rel="noopener" aria-label="Open Ajim Mujawar’s résumé PDF in a new tab">
+            <span class="resume-icon" aria-hidden="true">PDF</span>
+            <span class="resume-card-copy"><strong>Résumé.pdf</strong><span>View Ajim’s résumé</span></span>
+            <span class="resume-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="github"><div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>On GitHub</h2></div>
+      <div class="repos" id="repos"><p class="gh-note">Loading repositories…</p></div>
+      <p class="gh-more" style="margin-top:22px"><a class="btn" href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">All repositories ↗</a></p>
+    </div></section>
+
     <section id="contact"><div class="wrap contact">
-      <div><div class="eyebrow">Let's connect</div><h2>Have a project or opportunity?</h2><p>I'm interested in connecting with people working in Data Science, AI/ML and Generative AI. Feel free to explore my work or reach out through LinkedIn.</p></div>
-      <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/ajim-mujawar-data-scientist/" target="_blank" rel="noopener">Contact on LinkedIn ↗</a><a class="btn secondary" href="https://github.com/ajimmujawar44" target="_blank" rel="noopener">View GitHub ↗</a></div>
+      <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
+      <div class="contact-grid">
+        <div>
+          <h2 class="big-title">Let's build something useful.</h2>
+          <p>I'm open to data science and AI/ML roles. Send an email, book a 30-minute call, or leave a quick message.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:ajimmujawar44@gmail.com?subject=Hiring%20inquiry">Hire me</a>
+            <a class="btn" href="https://cal.com/azim-mujawar-dv21xr/30min" target="_blank" rel="noopener">Book my cal</a>
+            <a class="btn" href="https://www.linkedin.com/in/ajim-mujawar-data-scientist/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="assets/docs/Ajim-Mujawar-Resume.pdf" download>Resume</a>
+          </div>
+        </div>
+        <!-- Optional: paste your Formspree URL in data-endpoint (https://formspree.io/f/xxxx) to send without opening an email app -->
+        <form class="msg" id="msg-form" data-endpoint="" novalidate>
+          <h3>Send a quick message</h3>
+          <label>Name<input name="name" type="text" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input class="hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="status" id="msg-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div></section>
   </main>
 
   <div class="light-stage" aria-hidden="true"><canvas id="light-canvas"></canvas></div>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      <h2 class="footer-title">Let's Connect</h2>
+      <p class="footer-intro">Find me on social platforms or drop me an email.</p>
+      <div class="social-links" role="group" aria-label="Social media and email links">
+        <a class="social-link" href="https://github.com/ajimmujawar44" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.14 1.71 1.14 1 .1.79 2.62 3.17 1.87.1-.73.39-1.24.7-1.53-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        </a>
+        <a class="social-link" href="https://in.linkedin.com/in/ajim-mujawar-data-scientist" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.7v11.6H3.4V9Zm5.9 0h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.7v6.2h-3.7v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9.3V9Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.kaggle.com/azimmujawar" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+          <svg class="icon-stroke" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17m0-8.5L18 4m-10.5 8 11 8M16 5.5l2.5 1.5m-2.5 10 2.5-1.5"/></svg>
+        </a>
+        <a class="social-link" href="mailto:ajimmujawar44@gmail.com" aria-label="Email Ajim at Gmail" title="Gmail">
+          <svg class="icon-stroke gmail-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18V6.5l8 6 8-6V18" stroke="#4285f4"/><path d="m4 6.5 8 6 8-6" stroke="#ea4335"/><path d="M4 18h3.2V9" stroke="#fbbc04"/><path d="M20 18h-3.2V9" stroke="#34a853"/></svg>
+        </a>
+        <span class="social-link social-link--static" role="img" aria-label="Instagram icon, profile link not provided" title="Instagram">
+          <svg class="icon-stroke" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.8" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="social-link social-link--static" role="img" aria-label="Facebook icon, profile link not provided" title="Facebook">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.45 21.17v-8.91h2.99l.45-3.48h-3.44V6.56c0-1.01.28-1.69 1.72-1.69h1.85V1.77a24.4 24.4 0 0 0-2.69-.17c-2.66 0-4.48 1.62-4.48 4.6v2.58H6.84v3.48h3.01v8.91h3.6Z"/></svg>
+        </span>
+        <span class="social-link social-link--static" role="img" aria-label="X icon, profile link not provided" title="X">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>
+        </span>
+      </div>
+      <p class="footer-copyright">© <span id="year">2026</span> Ajim Mujawar. All rights reserved.</p>
+    </div>
+  </footer>
 
-  <footer><div class="wrap foot"><span>© <span id="year">2026</span> Ajim Mujawar. All rights reserved.</span><span>Built with HTML, CSS &amp; Three.js · Hosted on GitHub Pages</span></div></footer>
+  <a class="book-float" href="https://cal.com/azim-mujawar-dv21xr/30min" target="_blank" rel="noopener">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"></rect><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h2M8 16h2"></path></svg>
+    <span>Book my cal</span>
+  </a>
+  <button class="totop" id="totop" aria-label="Back to top">↑</button>
 
-  <script type="module" src="./js/birds.js"></script>
-  <script type="module" src="./js/anamorphic.js"></script>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script type="module" src="js/birds.js?v=20261221-5"></script>
+  <script type="module" src="js/anamorphic.js"></script>
+  <script type="module" src="js/main.js?v=20261221-6"></script>
 </body>
 </html>

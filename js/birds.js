@@ -160,7 +160,7 @@ function init() {
       gl_Position = projectionMatrix * viewMatrix * vec4(newPosition, 1.0);
     }`;
 
-  // Same depth shading as the example (far birds fade), tinted with the site's accent colours
+  // Same depth shading as the example (far birds fade), using the profile's bright blue and mint palette
   const birdFragmentShader = /* glsl */ `
     varying vec3 vColor;
     varying float z;

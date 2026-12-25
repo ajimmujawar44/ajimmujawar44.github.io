@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://ajimmujawar44.github.io/sitemap.xml
